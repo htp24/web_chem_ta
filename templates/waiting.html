@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Waiting
+{% endblock %}
+
+{% block main %}
+    <div style="text-align: center">
+        <img alt="waiting" class="border img-fluid" src="{{ url_for('static', filename='waiting.jpg') }}" class="center" title="waiting" width="auto" height="auto">
+    </div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Learning Check {{lc_num}} Result
+{% endblock %}
+
+{% block main %}
+    <h1 class="text-center">Learning Check {{lc_num}}</h1>
+    <br>
+    <h1 class="text-center">Score: {{score}}</h1>
+    <br><br>
+    <div class="mb-3 text-left">
+        {% for question in questions %}
+            <h5>{{question["question"]|safe}}</h5>
+            {% if question['img'] is not none %}
+                <br>
+                <img src="{{ url_for('static', filename=question['img']) }}" height="auto" width="auto" class="border img-fluid">
+                <br>
+            {% endif %}
+            {% if submission[question['number']] == question['answer'] %}
+                <h7 style="background-color:MediumSeaGreen;">Your choice: {{submission[question['number']]}}</h7>
+            {% else %}
+                <h7 style="background-color:Tomato;">Your choice: {{submission[question['number']]}}</h7>
+            {% endif %}
+                <br>
+                <h7>Answer: {{question['answer']}}</h7>
+            <br><br>
+        {% endfor %}
+    </div>
+    <h3 class="text-center">{{message}}</h3>
+{% endblock %}

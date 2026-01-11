@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Learning Check {{lc_num}}
+{% endblock %}
+
+{% block main %}
+    <h1 class="text-center">Learning Check {{lc_num}}</h1>
+    <br><br>
+    <form action="/lc/{{lc_num}}" method="post" class="text-left">
+        <div class="mb-3">
+            {% for question in questions %}
+                <h5>{{question["question"]|safe}}</h5>
+                    {% if question['img'] is not none %}
+                        <br>
+                        <img src="{{ url_for('static', filename=question['img']) }}" class="border img-fluid">
+                        <br><br>
+                    {% endif %}
+                    {% for option in question["options"] %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name='{{question["number"]}}' value='{{option}}'>
+                            <label class="form-check-label" for="flexRadioDefault1">
+                            {{option}}
+                            </label>
+                        </div>
+                    {% endfor %}
+                    <br><br>
+            {% endfor %}
+        </div>
+        <button class="btn btn-primary" type="submit">Submit</button>
+    </form>
+{% endblock %}

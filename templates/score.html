@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Score
+{% endblock %}
+
+{% block main %}
+    <h1 class="text-center">Score</h1>
+    <br><br>
+    <div class="mb-3 text-center">
+        {% for row in scores %}
+            <h5>Learning Check {{row['lc_num']}}:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{row['score']}}</h5>
+        {% endfor %}
+    </div>
+{% endblock %}
